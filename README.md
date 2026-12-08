@@ -107,6 +107,19 @@ paper copies or files you saved earlier.
 If nothing is encrypted, a covered verdict means no BitLocker recovery keys
 are needed for the checked drives. Read the drive blocks as well as the verdict.
 
+## Tested with
+
+| Windows | Build | How |
+|---|---|---|
+| Windows 11 25H2 (x64, Home) | 26200 | Full run as administrator and without, on a PC with two encrypted drives |
+| Windows 11 25H2 (ARM64, Enterprise) | 26200 | CI: full test suite and a live run |
+| Windows Server 2025 (Windows 11 24H2 base) | 26100 | CI: full test suite and a live run |
+| Windows Server 2022 | 20348 | CI: full test suite and a live run |
+
+Each CI run covers Windows PowerShell 5.1 and PowerShell 7. Windows 11 23H2
+and Windows 10 22H2 were not run directly. They use the same BitLocker cmdlets
+and event IDs, and the test suite covers those event formats.
+
 ## Privacy
 
 Checks run offline. There are no uploads, sign-ins or telemetry. The checker is
