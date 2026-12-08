@@ -276,6 +276,7 @@ try {
         $run = Invoke-Checker @('-Snapshot', $unconfirmed)
         Assert-True ($run.code -eq 1)
         Assert-True ($run.stdout.Contains('CHECK THESE') -and $run.stdout.Contains('1. ') -and $run.stdout.Contains('2. ') -and $run.stdout.Contains('3. '))
+        Assert-True ($run.stdout -match '(?m)^What to do now:\r?\n1\. [^\r\n]+\r?\n2\. [^\r\n]+\r?\n3\. [^\r\n]+\r?$') 'Heading and each numbered step must be on separate lines'
         Assert-True (-not ($run.stdout + $run.stderr).Contains($script:password))
     }
     Invoke-Test 'end-to-end error verdict, no module calls from snapshots' {

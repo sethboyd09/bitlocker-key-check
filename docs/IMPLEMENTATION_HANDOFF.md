@@ -54,3 +54,17 @@ local handoff records the task without editing those external notes. Claude
 can reconcile this entry into the shared development log and project note.
 The Owner prohibited Python execution, so vault tidy and the Python-based
 phone notification helper were not run.
+
+## Text-report polish — 2026-12-07, Codex (OpenAI)
+
+After the Owner reported Claude's verification green and live runs correct,
+split `What to do now:` and numbered step 1 into separate text-report lines.
+Steps 2 and 3 retain their own lines. Strengthened the existing end-to-end
+warning-text test to require a standalone heading followed immediately by
+three separate numbered lines. JSON and analysis are unchanged.
+
+Used cmd.exe reads, Node.js static inspection and apply_patch; no git, Python,
+PowerShell, runtime tests, plugins or conformance edits. Claude will run checks.
+Shared development log and project-ideas note updated in the current writable
+vault. Python vault tidy and notification helper remain unrun per Owner's
+execution restriction.

@@ -592,7 +592,8 @@ function Render-Text {
     $lines.Add($verdictText)
     $next = 'Keep your saved keys somewhere you can reach without this PC.'
     if ($Report.findings.Count -gt 0) { $next = $Report.findings[0].message }
-    $lines.Add(('What to do now: 1. {0}' -f $next))
+    $lines.Add('What to do now:')
+    $lines.Add(('1. {0}' -f $next))
     $lines.Add('2. Match each recovery Key ID with a saved copy you can open without this PC.')
     $lines.Add('3. Keep that copy safe, then run this check again after any changes.')
     return $lines -join "`r`n"
