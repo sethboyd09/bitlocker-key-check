@@ -175,7 +175,7 @@ case("save_keys_to_file",
      base(volumes=[vol("C:", "OperatingSystem", [prot("Tpm", T), prot("RecoveryPassword", A, PW_A)]),
                    vol("D:", "FixedData", [prot("RecoveryPassword", B, PW_B)])],
           events=[ev(897, "2026-09-13T00:00:00Z", "C:", A), ev(897, "2026-09-13T00:00:00Z", "D:", B)]),
-     exit=0, savefile=True, required=[["KEYS_SAVED_TO_FILE", None]], file_contains=[PW_A, PW_B, "3F2A9C41", "C:", "D:"])
+     exit=1, savefile=True, required=[["KEYS_SAVED_TO_FILE", None], ["KEY_COPY_ON_SAME_DRIVE", None]], file_contains=[PW_A, PW_B, "3F2A9C41", "C:", "D:"])
 
 case("save_keys_not_admin",
      base(is_admin=False, volumes=[vol("C:", "OperatingSystem", [], status="Unknown")]),
