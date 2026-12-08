@@ -7,7 +7,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-2025, windows-2022]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -36,3 +40,14 @@ jobs:
       - name: Conformance on PowerShell 7
         shell: pwsh
         run: python -I conformance/run.py pwsh
+      - name: Live read-only run on this Windows version
+        shell: powershell
+        run: |
+          (Get-CimInstance Win32_OperatingSystem | Select-Object Caption, BuildNumber | Format-List | Out-String).Trim()
+          powershell -NoProfile -ExecutionPolicy Bypass -File ./BitLockerKeyCheck.ps1 -Json > live.json
+          $code = $LASTEXITCODE
+          "exit $code"
+          Get-Content live.json
+          if ($code -notin 0, 1, 2, 3) { exit 1 }
+          if ($code -ne 3) { $null = Get-Content live.json -Raw | ConvertFrom-Json }
+          exit 0
