@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "collected": "2026-12-01T00:00:00Z",
+  "is_admin": true,
+  "computer": {"os": "Windows 11 test", "account_type": "local", "entra_joined": false, "domain_joined": false},
+  "volumes": [{
+    "mount": "C:", "type": "OperatingSystem", "status": "FullyEncrypted", "protection": "On", "percent": 100,
+    "protectors": [{"type": "RecoveryPassword", "id": "{3F2A9C41-7B6E-4D2A-9E11-0C5B8A7D6E21}"}]
+  }],
+  "events": [],
+  "event_log_oldest": "2026-09-01T00:00:00Z",
+  "event_log_readable": true
+}

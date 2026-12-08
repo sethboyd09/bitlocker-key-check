@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "collected": "2026-12-01T00:00:00Z",
+  "is_admin": true,
+  "computer": {"os": "Windows 11 test", "account_type": "microsoft", "entra_joined": false, "domain_joined": false},
+  "volumes": [{
+    "mount": "C:", "volume_guid": "{D4A60831-30F9-4955-B36A-D159470941C6}",
+    "type": "OperatingSystem", "status": "FullyEncrypted", "protection": "On", "percent": 100,
+    "locked": false, "auto_unlock": false,
+    "protectors": [{"type": "RecoveryPassword", "id": "{3F2A9C41-7B6E-4D2A-9E11-0C5B8A7D6E21}", "password": "123456-234567-345678-456789-567890-678901-789012-890123"}]
+  }],
+  "events": [{"id": 897, "time": "2026-10-01T00:00:00Z", "volume": "C:", "protector": "3f2a9c41-7b6e-4d2a-9e11-0c5b8a7d6e21"}],
+  "event_log_oldest": "2026-09-01T00:00:00Z",
+  "event_log_readable": true
+}

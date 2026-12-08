@@ -1,0 +1,38 @@
+name: Windows checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tests on Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/Run-Tests.ps1
+      - name: Tests on PowerShell 7
+        shell: pwsh
+        run: ./tests/Run-Tests.ps1
+      - name: PowerShell static analysis
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser -ErrorAction Stop
+          $findings = @(Invoke-ScriptAnalyzer -Path ./BitLockerKeyCheck.ps1 -Severity Error)
+          $findings += @(Invoke-ScriptAnalyzer -Path ./tests/Run-Tests.ps1 -Severity Error)
+          $findings | Format-Table -AutoSize
+          if ($findings.Count -gt 0) { exit 1 }
+      - name: Generate independent conformance cases
+        shell: pwsh
+        run: python -I conformance/make_cases.py
+      - name: Conformance on Windows PowerShell 5.1
+        shell: powershell
+        run: python -I conformance/run.py powershell
+      - name: Conformance on PowerShell 7
+        shell: pwsh
+        run: python -I conformance/run.py pwsh
