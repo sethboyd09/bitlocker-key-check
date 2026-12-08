@@ -265,7 +265,7 @@ try {
         $run = Invoke-Checker @('-Snapshot', $covered, '-Json')
         Assert-True ($run.code -eq 0) ('Expected exit 0, got ' + $run.code)
         Assert-True ($run.stderr -eq '')
-        Assert-True (-not $run.stdout.StartsWith([string][char]0xFEFF))
+        Assert-True (-not $run.stdout.StartsWith([string][char]0xFEFF, [StringComparison]::Ordinal))
         $report = $run.stdout | ConvertFrom-Json
         Assert-True ($report.tool -eq 'bitlocker-key-check' -and $report.verdict -eq 'covered')
         Assert-True ($report.volumes -is [array] -and $report.findings -is [array] -and $report.volumes[0].protectors -is [array])
@@ -293,7 +293,7 @@ try {
         Assert-True ($run.code -eq 0)
         $body = [System.IO.File]::ReadAllText($export)
         Assert-True (-not $body.Contains($script:password) -and -not $body.Contains('"password"'))
-        Assert-True (-not $body.StartsWith([string][char]0xFEFF))
+        Assert-True (-not $body.StartsWith([string][char]0xFEFF, [StringComparison]::Ordinal))
         Assert-True ((Invoke-Checker @('-Snapshot', $export, '-Json')).code -eq 0)
     }
     Invoke-Test 'save includes full key, date, drive type and use note; warns on same drive' {
