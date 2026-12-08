@@ -692,9 +692,9 @@ function Main {
         if ($jsonMode) { $output = ConvertTo-Json -InputObject $report -Depth 8 }
         else { $output = Render-Text $report }
         $output = Protect-OutputText $output $state
-        # Console.WriteLine bypasses PowerShell 5.1's formatter and BOM encodings.
+        # Emitted by the caller as a plain string so `> file` works inside a session too.
         [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-        [Console]::WriteLine($output)
+        $script:ReportOutput = $output
         return $exitCode
     }
     catch {
@@ -705,5 +705,8 @@ function Main {
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
-    exit (Main -Arguments @($args))
+    $script:ReportOutput = $null
+    $code = Main -Arguments @($args)
+    if ($null -ne $script:ReportOutput) { Write-Output $script:ReportOutput }
+    exit $code
 }
