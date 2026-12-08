@@ -21,14 +21,16 @@ to a folder, open PowerShell there, and run:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\BitLockerKeyCheck.ps1
 ```
 
-For a one-line download and run, open the script on this repository's website,
-choose **Raw**, copy that URL, then paste this into PowerShell. It asks for the
-URL, downloads the script to the current folder, and runs it if the download
-succeeds. Downloading needs internet; checking your PC does not.
+For a one-line download and run, paste this into PowerShell. It downloads the
+v0.1.0 script to the current folder and runs it if the download succeeds. Read
+the script first if you like; it is one file. Downloading needs internet;
+checking your PC does not.
 
 ```powershell
-Invoke-WebRequest -UseBasicParsing (Read-Host 'Paste the Raw URL for BitLockerKeyCheck.ps1') -OutFile .\BitLockerKeyCheck.ps1; if ($?) { powershell -NoProfile -ExecutionPolicy Bypass -File .\BitLockerKeyCheck.ps1 }
+Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/sethboyd09/bitlocker-key-check/v0.1.0/BitLockerKeyCheck.ps1 -OutFile .\BitLockerKeyCheck.ps1; if ($?) { powershell -NoProfile -ExecutionPolicy Bypass -File .\BitLockerKeyCheck.ps1 }
 ```
+
+The script is also attached to the [v0.1.0 release](https://github.com/sethboyd09/bitlocker-key-check/releases/tag/v0.1.0).
 
 For the full check, open **Start**, type **PowerShell**, right-click it and
 choose **Run as administrator**. Accept the Windows prompt, change to the
