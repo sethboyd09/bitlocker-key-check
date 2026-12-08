@@ -56,6 +56,14 @@ function New-Finding {
     [pscustomobject][ordered]@{ code = $Code; severity = $Severity; volume = $Volume; message = $Message }
 }
 
+function Get-TimeText {
+    param($Value)
+    # PowerShell 7's ConvertFrom-Json turns ISO strings into DateTime; keep snapshot times as ISO text.
+    if ($Value -is [DateTime]) { return $Value.ToUniversalTime().ToString('o') }
+    if ($null -eq $Value) { return $null }
+    return [string]$Value
+}
+
 function ConvertTo-CheckState {
     param($InputObject)
     # Explicit field copies keep missing JSON properties safe under StrictMode.
@@ -91,7 +99,7 @@ function ConvertTo-CheckState {
             if ($null -eq $eventRecord) { continue }
             [pscustomobject]@{
                 id = [int](Get-Field $eventRecord 'id' 0)
-                time = [string](Get-Field $eventRecord 'time' '')
+                time = [string](Get-TimeText (Get-Field $eventRecord 'time' ''))
                 volume = Get-Field $eventRecord 'volume'
                 protector = Get-Field $eventRecord 'protector'
             }
@@ -99,7 +107,7 @@ function ConvertTo-CheckState {
     )
     [pscustomobject]@{
         schema = 1
-        collected = [string](Get-Field $InputObject 'collected' '')
+        collected = [string](Get-TimeText (Get-Field $InputObject 'collected' ''))
         is_admin = (Get-Field $InputObject 'is_admin' $false) -eq $true
         computer = [pscustomobject]@{
             os = [string](Get-Field $computer 'os' 'Unknown Windows version')
@@ -110,7 +118,7 @@ function ConvertTo-CheckState {
         }
         volumes = $volumes
         events = $events
-        event_log_oldest = Get-Field $InputObject 'event_log_oldest'
+        event_log_oldest = Get-TimeText (Get-Field $InputObject 'event_log_oldest')
         event_log_readable = (Get-Field $InputObject 'event_log_readable' $false) -eq $true
     }
 }
